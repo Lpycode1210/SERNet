@@ -72,9 +72,9 @@ partitions (6:2:2, disjoint subjects) and training protocol as the main model.
 
 ## Protocol change
 
-The previously reported experiment built reference libraries separately inside the training, validation, and test partitions. As noted by the reviewer, this allowed a test prediction to use BP labels from the test partition as references. In the revised experiment, a single fixed reference library is constructed exclusively from the training set. Test-set BP labels are not used to construct or select references during inference.
+The previously reported experiment built reference libraries separately inside the training, validation, and test partitions. In the revised experiment, a single fixed reference library is constructed exclusively from the training set. Test-set BP labels are not used to construct or select references during inference.
 
-The following tables and figures compare the original dataset-internal protocol with the revised training-only reference library. Values are transcribed from the supplied figures.
+The following tables and figures compare the original dataset-internal protocol with the revised fixed reference library.
 
 ## MIMIC-III results
 
@@ -118,7 +118,7 @@ BHS entries give the proportion of estimates within the indicated error threshol
 | MIMIC-III | BHS within 10 mmHg (%) | SBP / DBP | 87.55 / 90.63 | 88.21 / 90.35 |
 | MIMIC-III | BHS within 15 mmHg (%) | SBP / DBP | 93.79 / 96.45 | 93.90 / 96.42 |
 
-The overall MIMIC-III results are similar under the two reference-library protocols. SBP metrics improve slightly with the fixed training-only library; DBP MAE and threshold rates change only slightly, while ME changes from 0.62 to −0.27 mmHg.
+The overall MIMIC-III results are similar under the two reference-library protocols. 
 
 ## Before-and-after figures
 
