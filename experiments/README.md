@@ -67,3 +67,87 @@ partitions (6:2:2, disjoint subjects) and training protocol as the main model.
   SBP/DBP MAE by 0.49/0.19 mmHg (PPG-BP) and 0.17/0.13 mmHg (MIMIC-III),
   demonstrating that adaptively trusting the less uncertain path on a
   per-sample basis is the key to fusing the absolute and differential paths.
+
+# Reference-library protocol comparison: before and after
+
+## Protocol change
+
+The previously reported experiment built reference libraries separately inside the training, validation, and test partitions. As noted by the reviewer, this allowed a test prediction to use BP labels from the test partition as references. In the revised experiment, a single fixed reference library is constructed exclusively from the training set. Test-set BP labels are not used to construct or select references during inference.
+
+The following tables and figures compare the original dataset-internal protocol with the revised training-only reference library. Values are transcribed from the supplied figures.
+
+## MIMIC-III results
+
+MAE, ME, and SDE are in mmHg. Threshold values are percentages; changes (pp) are fixed-library minus dataset-internal results.
+
+| Target | Metric | Dataset-internal library | Fixed training-only library | Change |
+|---|---|---:|---:|---:|
+| SBP | MAE | 5.16 | 5.13 | −0.03 mmHg |
+| SBP | ME ± SDE | −0.49 ± 7.92 | −0.40 ± 7.85 | — |
+| SBP | Error ≤ 5 mmHg | 62.68% | 63.06% | +0.38 pp |
+| SBP | Error ≤ 10 mmHg | 87.55% | 88.21% | +0.66 pp |
+| SBP | Error ≤ 15 mmHg | 93.79% | 93.90% | +0.11 pp |
+| DBP | MAE | 4.58 | 4.60 | +0.02 mmHg |
+| DBP | ME ± SDE | 0.62 ± 6.40 | −0.27 ± 6.45 | — |
+| DBP | Error ≤ 5 mmHg | 64.51% | 64.28% | −0.23 pp |
+| DBP | Error ≤ 10 mmHg | 90.63% | 90.35% | −0.28 pp |
+| DBP | Error ≤ 15 mmHg | 96.45% | 96.42% | −0.03 pp |
+
+## Results across both datasets and evaluation criteria
+
+BHS entries give the proportion of estimates within the indicated error threshold. The reported grades are unchanged: IEEE 1708 is A/A for PPG-BP SBP/DBP and B/A for MIMIC-III SBP/DBP; ANSI/AAMI/ISO results pass; BHS grades are A/A and B/A, respectively.
+
+| Dataset | Criterion / metric | Target | Dataset-internal library | Fixed training-only library |
+|---|---|---|---:|---:|
+| PPG-BP | IEEE 1708 MAE (mmHg) | SBP | 4.45 | 4.43 |
+| PPG-BP | IEEE 1708 MAE (mmHg) | DBP | 3.71 | 3.72 |
+| PPG-BP | ANSI/AAMI/ISO ME (mmHg) | SBP | −0.29 | −0.35 |
+| PPG-BP | ANSI/AAMI/ISO ME (mmHg) | DBP | 0.41 | 0.53 |
+| PPG-BP | ANSI/AAMI/ISO SDE (mmHg) | SBP | 6.81 | 6.74 |
+| PPG-BP | ANSI/AAMI/ISO SDE (mmHg) | DBP | 5.38 | 5.39 |
+| PPG-BP | BHS within 5 mmHg (%) | SBP / DBP | 67.81 / 72.83 | 68.12 / 72.65 |
+| PPG-BP | BHS within 10 mmHg (%) | SBP / DBP | 89.94 / 93.31 | 90.41 / 93.14 |
+| PPG-BP | BHS within 15 mmHg (%) | SBP / DBP | 96.12 / 98.19 | 96.26 / 98.17 |
+| MIMIC-III | IEEE 1708 MAE (mmHg) | SBP | 5.16 | 5.13 |
+| MIMIC-III | IEEE 1708 MAE (mmHg) | DBP | 4.58 | 4.60 |
+| MIMIC-III | ANSI/AAMI/ISO ME (mmHg) | SBP | −0.49 | −0.40 |
+| MIMIC-III | ANSI/AAMI/ISO ME (mmHg) | DBP | 0.62 | −0.27 |
+| MIMIC-III | ANSI/AAMI/ISO SDE (mmHg) | SBP | 7.92 | 7.85 |
+| MIMIC-III | ANSI/AAMI/ISO SDE (mmHg) | DBP | 6.40 | 6.45 |
+| MIMIC-III | BHS within 5 mmHg (%) | SBP / DBP | 62.68 / 64.51 | 63.06 / 64.28 |
+| MIMIC-III | BHS within 10 mmHg (%) | SBP / DBP | 87.55 / 90.63 | 88.21 / 90.35 |
+| MIMIC-III | BHS within 15 mmHg (%) | SBP / DBP | 93.79 / 96.45 | 93.90 / 96.42 |
+
+The overall MIMIC-III results are similar under the two reference-library protocols. SBP metrics improve slightly with the fixed training-only library; DBP MAE and threshold rates change only slightly, while ME changes from 0.62 to −0.27 mmHg.
+
+## Before-and-after figures
+
+### MIMIC-III comparison with other models
+
+| Dataset-internal reference library | Fixed training-only reference library |
+|:---:|:---:|
+| ![MIMIC-III comparison before the protocol change](assets/reference_library/before/mimic_iii_model_comparison.png) | ![MIMIC-III comparison using the fixed training-only library](assets/reference_library/training_only/mimic_iii_model_comparison.png) |
+
+### Learning curves
+
+| Dataset-internal reference library | Fixed training-only reference library |
+|:---:|:---:|
+| ![Learning curves before the protocol change](assets/reference_library/before/learning_curves.png) | ![Learning curves using the fixed training-only library](assets/reference_library/training_only/learning_curves.png) |
+
+### Overall results
+
+| Dataset-internal reference library | Fixed training-only reference library |
+|:---:|:---:|
+| ![Overall results before the protocol change](assets/reference_library/before/overall_results.png) | ![Overall results using the fixed training-only library](assets/reference_library/training_only/overall_results.png) |
+
+### Estimated point distributions
+
+| Dataset-internal reference library | Fixed training-only reference library |
+|:---:|:---:|
+| ![Estimated point distributions before the protocol change](assets/reference_library/before/estimated_point_distribution.jpg) | ![Estimated point distributions using the fixed training-only library](assets/reference_library/training_only/estimated_point_distribution.png) |
+
+### Activation-function comparison
+
+| Dataset-internal reference library | Fixed training-only reference library |
+|:---:|:---:|
+| ![Activation functions before the protocol change](assets/reference_library/before/activation_function_comparison.png) | ![Activation functions using the fixed training-only library](assets/reference_library/training_only/activation_function_comparison.png) |
